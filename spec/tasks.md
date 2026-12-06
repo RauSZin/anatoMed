@@ -3,22 +3,22 @@
 Cada tarefa é incremental e verificável. A ordem entrega cedo um fluxo visível
 (estudar + ver síndromes) no modo web, deixando o empacotamento desktop para o fim.
 
-- [ ] 1. Esqueleto do projeto (Vite + React + TypeScript)
+- [x] 1. Esqueleto do projeto (Vite + React + TypeScript)
   - Criar o app em app/ com Vite, React, TypeScript e a estrutura de pastas do design.
   - Configurar lint/format e um comando de dev.
 
-- [ ] 2. Tipos e esquema de conteúdo
+- [x] 2. Tipos e esquema de conteúdo
   - Definir os tipos TS (Block, Structure, Condition, Source, StructureImage).
   - Escrever o esquema Zod que valida o JSON de importação (design §5).
 
-- [ ] 3. Conteúdo de exemplo (jejuno)
+- [x] 3. Conteúdo de exemplo (jejuno)
   - Criar content/exemplo-jejuno.json com o bloco Gastro, intestino delgado →
     jejuno, e as síndromes doença celíaca e síndrome de má absorção.
   - Adicionar 1–2 imagens placeholder referenciadas.
 
-- [ ] 4. Camada de repositório + persistência (modo web)
+- [x] 4. Camada de repositório + persistência (modo web)
   - Definir ContentRepository e ReviewRepository.
-  - Implementar a versão web (sql.js/IndexedDB atrás da interface).
+  - Implementar a versão web (IndexedDB atrás da interface).
   - Implementar o importador: validar (Zod) → upsert por id → preservar ReviewState.
 
 - [ ] 5. Navegação Bloco → Estrutura
