@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "blocks": [{ "id": "gastro", "name": "Gastroenterologia", "order": 1 }],
+  "sources": [
+    {
+      "id": "fbg-2023",
+      "name": "Diretrizes da Federação Brasileira de Gastroenterologia (2023)",
+      "type": "diretriz",
+      "reference": "FBG, 2023"
+    }
+  ],
+  "structures": [
+    {
+      "id": "intestino-delgado",
+      "block": "gastro",
+      "name": "Intestino delgado",
+      "latin_name": "Intestinum tenue",
+      "order": 1,
+      "images": [
+        {
+          "file": "images/intestino-delgado-01.svg",
+          "caption": "Intestino delgado — visão geral"
+        }
+      ]
+    },
+    {
+      "id": "jejuno",
+      "block": "gastro",
+      "parent": "intestino-delgado",
+      "name": "Jejuno",
+      "latin_name": "Jejunum",
+      "order": 2,
+      "images": [
+        {
+          "file": "images/jejuno-01.svg",
+          "caption": "Jejuno — alças proximais"
+        }
+      ],
+      "conditions": ["doenca-celiaca", "sindrome-ma-absorcao"]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "doenca-celiaca",
+      "name": "Doença celíaca",
+      "source": "fbg-2023",
+      "content_markdown": "## Doença celíaca\n\nEnteropatia autoimune desencadeada pela ingestão de glúten em indivíduos geneticamente predispostos (HLA-DQ2/DQ8). Acomete principalmente a mucosa do intestino delgado proximal (duodeno e jejuno), causando atrofia das vilosidades.\n\n### Quadro clínico\n\n- Diarreia crônica, esteatorreia e distensão abdominal.\n- Perda de peso e sinais de má absorção (anemia ferropriva, deficiência de vitaminas lipossolúveis).\n- Formas atípicas: dermatite herpetiforme, osteopenia, elevação de transaminases.\n\n### Diagnóstico\n\n1. Sorologia: anti-transglutaminase tecidual IgA (anti-tTG) com dosagem de IgA total.\n2. Confirmação por biópsia de duodeno/jejuno (atrofia vilositária, hiperplasia de criptas, linfocitose intraepitelial).\n3. Testes realizados **com dieta contendo glúten**.\n\n### Tratamento\n\n- Dieta isenta de glúten por toda a vida.\n- Reposição de deficiências nutricionais.\n- Acompanhamento sorológico e clínico da adesão.\n"
+    },
+    {
+      "id": "sindrome-ma-absorcao",
+      "name": "Síndrome de má absorção",
+      "source": "fbg-2023",
+      "content_markdown": "## Síndrome de má absorção\n\nConjunto de manifestações decorrentes da absorção deficiente de nutrientes pela mucosa do intestino delgado. Pode resultar de defeitos na digestão intraluminal, na superfície absortiva (como no jejuno) ou no transporte.\n\n### Quadro clínico\n\n- Diarreia e esteatorreia.\n- Perda de peso apesar de ingestão adequada.\n- Manifestações carenciais: anemia, edema (hipoalbuminemia), tetania (hipocalcemia), alterações de coagulação (deficiência de vitamina K).\n\n### Diagnóstico\n\n- Avaliação de gordura fecal e marcadores de absorção.\n- Investigação da causa de base (doença celíaca, insuficiência pancreática, supercrescimento bacteriano).\n\n### Tratamento\n\n- Direcionado à causa de base.\n- Suporte nutricional e reposição de micronutrientes.\n"
+    }
+  ]
+}

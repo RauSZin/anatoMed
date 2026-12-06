@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" role="img" aria-label="Placeholder — Intestino delgado">
+  <rect width="480" height="320" fill="#fef9e7" />
+  <path d="M80 160 c0 -60 60 -60 60 0 s60 60 60 0 s60 -60 60 0 s60 60 60 0" fill="none" stroke="#b9770e" stroke-width="16" stroke-linecap="round" opacity="0.8" />
+  <text x="240" y="285" font-family="sans-serif" font-size="22" fill="#7b5804" text-anchor="middle">Intestino delgado (placeholder)</text>
+</svg>
