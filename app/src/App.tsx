@@ -4,6 +4,7 @@ import { parseImportText } from '@/import/importer';
 import { HOME, type Route } from '@/ui/navigation';
 import { HomeView } from '@/ui/HomeView';
 import { BlockView } from '@/ui/BlockView';
+import { StudyView } from '@/ui/StudyView';
 // Em dev, semeia o conteúdo de exemplo no primeiro carregamento (upsert por id,
 // então reabrir não duplica). Será substituído pela tela de importação (tarefa 10).
 import exemploJejuno from '../content/exemplo-jejuno.json?raw';
@@ -74,13 +75,7 @@ function Screen({
     case 'block':
       return <BlockView blockId={route.blockId} navigate={navigate} />;
     case 'study':
-      return (
-        <Placeholder
-          title="Sessão de estudo"
-          detail="A tela de flashcards com FSRS entra na tarefa 7."
-          navigate={navigate}
-        />
-      );
+      return <StudyView blockId={route.blockId} navigate={navigate} />;
     case 'structure':
       return (
         <Placeholder

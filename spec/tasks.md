@@ -29,7 +29,7 @@ Cada tarefa é incremental e verificável. A ordem entrega cedo um fluxo visíve
   - Wrapper sobre ts-fsrs: aplicar nota a um ReviewState e devolver novo estado.
   - Seleção de cards due por bloco + cards novos.
 
-- [ ] 7. Sessão de estudo (flashcards de imagem)
+- [x] 7. Sessão de estudo (flashcards de imagem)
   - Tela de card: frente (imagem) → revelar verso (nome) → notas Again/Hard/Good/Easy.
   - Persistir o reagendamento; avançar para o próximo card.
   - Incluir todas as peças do roteiro, com ou sem síndromes.
