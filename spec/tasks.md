@@ -21,11 +21,11 @@ Cada tarefa é incremental e verificável. A ordem entrega cedo um fluxo visíve
   - Implementar a versão web (IndexedDB atrás da interface).
   - Implementar o importador: validar (Zod) → upsert por id → preservar ReviewState.
 
-- [ ] 5. Navegação Bloco → Estrutura
+- [x] 5. Navegação Bloco → Estrutura
   - Home com lista de blocos e contagem de cards due.
   - Visão de bloco com a árvore hierárquica de estruturas.
 
-- [ ] 6. Motor de SRS (FSRS)
+- [x] 6. Motor de SRS (FSRS)
   - Wrapper sobre ts-fsrs: aplicar nota a um ReviewState e devolver novo estado.
   - Seleção de cards due por bloco + cards novos.
 

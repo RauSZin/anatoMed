@@ -1,56 +1,33 @@
 import { useEffect, useState } from 'react';
 import { getContentRepository } from '@/data';
 import { parseImportText } from '@/import/importer';
-import type { Block, Structure } from '@/types/domain';
-// Vite: importa o JSON de exemplo como texto cru para passar pelo importador
-// (mesmo caminho de validação que um upload de arquivo seguiria).
+import { HOME, type Route } from '@/ui/navigation';
+import { HomeView } from '@/ui/HomeView';
+import { BlockView } from '@/ui/BlockView';
+// Em dev, semeia o conteúdo de exemplo no primeiro carregamento (upsert por id,
+// então reabrir não duplica). Será substituído pela tela de importação (tarefa 10).
 import exemploJejuno from '../content/exemplo-jejuno.json?raw';
 
-interface BlockView {
-  block: Block;
-  structures: Structure[];
-}
-
-/**
- * Tela de smoke test da base (Tarefas 1–4): importa o conteúdo de exemplo e
- * lista blocos + a árvore de estruturas. Será substituída pela navegação real
- * (Tarefa 5) e pela sessão de estudo (Tarefa 7).
- */
 export default function App() {
-  const [views, setViews] = useState<BlockView[]>([]);
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(
-    'loading',
-  );
-  const [error, setError] = useState<string>('');
+  const [route, setRoute] = useState<Route>(HOME);
+  const [booted, setBooted] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-
-    async function boot() {
+    async function seed() {
       try {
-        const repo = getContentRepository();
-        const content = parseImportText(exemploJejuno);
-        await repo.upsertContent(content);
-
-        const blocks = await repo.listBlocks();
-        const result: BlockView[] = [];
-        for (const block of blocks) {
-          const structures = await repo.listStructures(block.id);
-          result.push({ block, structures });
-        }
-        if (!cancelled) {
-          setViews(result);
-          setStatus('ready');
+        const content = getContentRepository();
+        const blocks = await content.listBlocks();
+        if (blocks.length === 0) {
+          await content.upsertContent(parseImportText(exemploJejuno));
         }
       } catch (e) {
-        if (!cancelled) {
-          setError(e instanceof Error ? e.message : String(e));
-          setStatus('error');
-        }
+        console.error('Falha ao semear conteúdo de exemplo:', e);
+      } finally {
+        if (!cancelled) setBooted(true);
       }
     }
-
-    void boot();
+    void seed();
     return () => {
       cancelled = true;
     };
@@ -58,53 +35,100 @@ export default function App() {
 
   return (
     <div className="mx-auto max-w-2xl p-6">
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold">anatoMed</h1>
-        <p className="text-sm text-gray-500">
-          Estudo anatômico-clínico com repetição espaçada
-        </p>
+      <header className="mb-6 flex items-center justify-between">
+        <button className="text-left" onClick={() => setRoute(HOME)}>
+          <h1 className="text-2xl font-bold">anatoMed</h1>
+          <p className="text-sm text-gray-500">
+            Estudo anatômico-clínico com repetição espaçada
+          </p>
+        </button>
+        {route.name !== 'home' && (
+          <button
+            className="text-sm text-sky-700 hover:underline"
+            onClick={() => setRoute(HOME)}
+          >
+            ← Início
+          </button>
+        )}
       </header>
 
-      {status === 'loading' && <p>Carregando conteúdo de exemplo…</p>}
-
-      {status === 'error' && (
-        <pre className="whitespace-pre-wrap rounded bg-red-50 p-4 text-sm text-red-700">
-          {error}
-        </pre>
+      {!booted ? (
+        <p className="text-gray-500">Carregando…</p>
+      ) : (
+        <Screen route={route} navigate={setRoute} />
       )}
-
-      {status === 'ready' &&
-        views.map(({ block, structures }) => (
-          <section key={block.id} className="mb-6">
-            <h2 className="mb-2 text-lg font-semibold">{block.name}</h2>
-            <StructureTree structures={structures} />
-          </section>
-        ))}
     </div>
   );
 }
 
-/** Renderiza a árvore hierárquica de estruturas (pai → filhos). */
-function StructureTree({ structures }: { structures: Structure[] }) {
-  const roots = structures.filter((s) => s.parentId === undefined);
-  const childrenOf = (id: string) =>
-    structures.filter((s) => s.parentId === id);
+function Screen({
+  route,
+  navigate,
+}: {
+  route: Route;
+  navigate: (r: Route) => void;
+}) {
+  switch (route.name) {
+    case 'home':
+      return <HomeView navigate={navigate} />;
+    case 'block':
+      return <BlockView blockId={route.blockId} navigate={navigate} />;
+    case 'study':
+      return (
+        <Placeholder
+          title="Sessão de estudo"
+          detail="A tela de flashcards com FSRS entra na tarefa 7."
+          navigate={navigate}
+        />
+      );
+    case 'structure':
+      return (
+        <Placeholder
+          title="Painel clínico da estrutura"
+          detail="A lista de síndromes associadas entra na tarefa 8."
+          navigate={navigate}
+        />
+      );
+    case 'condition':
+      return (
+        <Placeholder
+          title="Leitor de síndrome"
+          detail="O conteúdo em markdown entra na tarefa 9."
+          navigate={navigate}
+        />
+      );
+    case 'import':
+      return (
+        <Placeholder
+          title="Importar conteúdo"
+          detail="A tela de importação de JSON + imagens entra na tarefa 10."
+          navigate={navigate}
+        />
+      );
+    default:
+      return null;
+  }
+}
 
-  const renderNode = (node: Structure) => (
-    <li key={node.id}>
-      <span className="font-medium">{node.name}</span>
-      {node.latinName && (
-        <span className="ml-2 text-sm italic text-gray-500">
-          {node.latinName}
-        </span>
-      )}
-      {childrenOf(node.id).length > 0 && (
-        <ul className="ml-5 list-disc">
-          {childrenOf(node.id).map(renderNode)}
-        </ul>
-      )}
-    </li>
+function Placeholder({
+  title,
+  detail,
+  navigate,
+}: {
+  title: string;
+  detail: string;
+  navigate: (r: Route) => void;
+}) {
+  return (
+    <div className="rounded-lg border border-dashed border-gray-300 p-6">
+      <h2 className="mb-1 text-lg font-semibold">{title}</h2>
+      <p className="mb-4 text-sm text-gray-500">{detail}</p>
+      <button
+        className="text-sm text-sky-700 hover:underline"
+        onClick={() => navigate(HOME)}
+      >
+        ← Voltar ao início
+      </button>
+    </div>
   );
-
-  return <ul className="ml-5 list-disc">{roots.map(renderNode)}</ul>;
 }
